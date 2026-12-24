@@ -1,0 +1,23 @@
+{% doc %}
+  Options for the "Sort by" select. Collection pages leave out alphabetical and "most relevant" sorting;
+  search results keep every option Shopify offers.
+
+  @param {object} results - The collection or search object.
+  @param {string} sort_by - The current sort value.
+
+  @example
+  {% render 'dm-sort-options', results: collection, sort_by: sort_by %}
+{% enddoc %}
+{%- liquid
+  assign hidden_sorts = ''
+  if results.url
+    assign hidden_sorts = 'most-relevant,title-ascending,title-descending' | split: ','
+  endif
+-%}
+{%- for option in results.sort_options -%}
+  {%- unless hidden_sorts contains option.value -%}
+    <option value="{{ option.value | escape }}"{% if option.value == sort_by %} selected="selected"{% endif %}>
+      {{- option.name | escape -}}
+    </option>
+  {%- endunless -%}
+{%- endfor -%}
