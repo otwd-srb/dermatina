@@ -39,6 +39,15 @@
             "zoom": 230
           }
         },
+        "racer": {
+          "type": "strip",
+          "settings": {
+            "product": "classic-racer-jacket-burgundy",
+            "focus_x": 50,
+            "focus_y": 45,
+            "zoom": 190
+          }
+        },
         "fox": {
           "type": "strip",
           "settings": {
@@ -52,15 +61,6 @@
           "type": "strip",
           "settings": {
             "product": "racer-jacket-black-red",
-            "focus_x": 50,
-            "focus_y": 45,
-            "zoom": 190
-          }
-        },
-        "racer": {
-          "type": "strip",
-          "settings": {
-            "product": "classic-racer-jacket-burgundy",
             "focus_x": 50,
             "focus_y": 45,
             "zoom": 190
@@ -81,9 +81,9 @@
         "florence",
         "mink",
         "siena",
+        "racer",
         "fox",
         "racer_red",
-        "racer",
         "monroe"
       ],
       "settings": {
@@ -93,7 +93,7 @@
         "button_link_1": "shopify://collections/leather-jackets",
         "button_label_2": "Shop bags",
         "button_link_2": "shopify://collections/leather-bags",
-        "open_strip": 7,
+        "open_strip": 5,
         "color_scheme": "scheme-1"
       }
     },

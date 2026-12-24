@@ -22,7 +22,7 @@
         "buy_buttons": {
           "type": "buy_buttons",
           "settings": {
-            "show_dynamic_checkout": true,
+            "show_dynamic_checkout": false,
             "show_gift_card_recipient": true
           }
         },
@@ -58,7 +58,7 @@
         "color_scheme": "scheme-1",
         "media_position": "left",
         "gallery_layout": "columns",
-        "media_size": "large",
+        "media_size": "medium",
         "constrain_to_viewport": false,
         "media_fit": "cover",
         "image_zoom": "lightbox",
