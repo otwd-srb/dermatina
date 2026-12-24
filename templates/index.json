@@ -113,7 +113,7 @@
           "settings": {
             "collection": "leather-bags",
             "focus_x": 50,
-            "focus_y": 48
+            "focus_y": 30
           }
         },
         "fur": {
@@ -121,7 +121,7 @@
           "settings": {
             "collection": "fur-jackets-coats",
             "focus_x": 50,
-            "focus_y": 18
+            "focus_y": 6
           }
         }
       },
