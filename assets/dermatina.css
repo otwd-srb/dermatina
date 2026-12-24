@@ -291,7 +291,11 @@ h1, h2, h3, h4, h5, .h0, .h1, .h2, .h3, .h4, .h5 {
 .dm-workshop__phone:hover { text-decoration: underline dashed 2px; text-underline-offset: 0.18em; }
 @media screen and (min-width: 990px) {
   .dm-workshop__grid { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); align-items: end; gap: 6rem; }
+  .dm-workshop__grid--image { grid-template: auto 1fr / minmax(0, 5fr) minmax(0, 7fr); align-items: start; gap: 4rem 6rem; }
+  .dm-workshop__grid--image .dm-workshop__media { grid-row: 1 / -1; }
+  .dm-workshop__grid--image .dm-workshop__contact { align-self: end; }
 }
+.dm-workshop__media img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
 
 /* Breadcrumbs */
 .dm-breadcrumbs ol { display: flex; flex-wrap: wrap; margin: 0; padding: 0; list-style: none; font-size: 1.4rem; line-height: 1.4; }

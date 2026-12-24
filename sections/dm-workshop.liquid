@@ -1,5 +1,19 @@
 <div class="color-{{ section.settings.color_scheme }} gradient dm-workshop">
-  <div class="page-width dm-workshop__grid">
+  <div class="page-width dm-workshop__grid{% if section.settings.image != blank %} dm-workshop__grid--image{% endif %}">
+    {%- if section.settings.image != blank -%}
+      {%- assign workshop_focus = section.settings.image.presentation.focal_point | prepend: 'object-position: ' -%}
+      <div class="dm-workshop__media">
+        {{
+          section.settings.image
+          | image_url: width: 1400
+          | image_tag:
+            widths: '400, 680, 1000, 1400',
+            sizes: '(min-width: 990px) 40vw, 100vw',
+            loading: 'lazy',
+            style: workshop_focus
+        }}
+      </div>
+    {%- endif -%}
     <div class="dm-workshop__text">
       <h2 class="dm-heading dm-heading--large">{{ section.settings.heading | escape }}</h2>
       {%- if section.settings.text != blank -%}
@@ -32,6 +46,7 @@
   "class": "section",
   "disabled_on": { "groups": ["header", "footer"] },
   "settings": [
+    { "type": "image_picker", "id": "image", "label": "Image", "info": "Set a focal point on the image to control the crop." },
     { "type": "text", "id": "heading", "label": "Heading", "default": "Visit the workshop" },
     { "type": "richtext", "id": "text", "label": "Text" },
     { "type": "text", "id": "phone", "label": "Phone" },

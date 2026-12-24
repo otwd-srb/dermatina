@@ -197,6 +197,7 @@
     "workshop": {
       "type": "dm-workshop",
       "settings": {
+        "image": "shopify://shop_images/dermatina-workshop.jpg",
         "heading": "Επιδιορθώνουμε δερμάτινα και γούνες",
         "text": "<p>Φέρτε το μπουφάν, την τσάντα ή το παλτό σας στο εργαστήριό μας στη Θεσσαλονίκη.</p>",
         "phone": "2314 310 810",
