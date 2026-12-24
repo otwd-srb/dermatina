@@ -5,29 +5,38 @@
     "footer": {
       "type": "footer",
       "blocks": {
+        "logo": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/dermatina-logo.png",
+            "image_width": 150,
+            "alignment": ""
+          }
+        },
         "shop": {
           "type": "link_list",
           "settings": {
-            "heading": "Shop",
+            "heading": "Κατάστημα",
             "menu": "main-menu"
           }
         },
         "workshop": {
           "type": "text",
           "settings": {
-            "heading": "Workshop",
-            "subtext": "<p>Markou Botsari 56<br/>546 44 Thessaloniki, Greece</p><p><a href=\"tel:2314310810\">2314 310 810</a></p>"
+            "heading": "Εργαστήριο",
+            "subtext": "<p>Μάρκου Μπότσαρη 56<br/>546 44 Θεσσαλονίκη</p><p><a href=\"tel:2314310810\">2314 310 810</a></p>"
           }
         }
       },
       "block_order": [
+        "logo",
         "shop",
         "workshop"
       ],
       "settings": {
         "color_scheme": "scheme-3",
         "newsletter_enable": true,
-        "newsletter_heading": "Subscribe to our emails",
+        "newsletter_heading": "Εγγραφείτε στο newsletter μας",
         "enable_follow_on_shop": true,
         "show_social": true,
         "enable_country_selector": false,
@@ -38,9 +47,29 @@
         "padding_top": 60,
         "padding_bottom": 36
       }
+    },
+    "popup": {
+      "type": "dm-newsletter-popup",
+      "settings": {
+        "enable": true,
+        "delay": 10,
+        "days": 14,
+        "image": "shopify://shop_images/93dfcee833eebea73f726799.png",
+        "heading": "10% έκπτωση στην πρώτη σας παραγγελία",
+        "text": "<p>Εγγραφείτε στο newsletter μας και ο κωδικός έκπτωσης θα εμφανιστεί εδώ.</p>",
+        "button_label": "Θέλω έκπτωση 10%",
+        "consent": "<p>Με την εγγραφή σας συμφωνείτε να λαμβάνετε email με νέα και προσφορές. Μπορείτε να διαγραφείτε όποτε θέλετε.</p>",
+        "discount_code": "WELCOME10",
+        "success_heading": "Ο κωδικός έκπτωσής σας",
+        "success_text": "<p>Ισχύει για μία παραγγελία ανά πελάτη. Πληκτρολογήστε τον στο ταμείο ή πατήστε το κουμπί για να εφαρμοστεί αυτόματα.</p>",
+        "success_button": "Αγορές με έκπτωση 10%",
+        "success_link": "shopify://collections/all",
+        "color_scheme": "scheme-1"
+      }
     }
   },
   "order": [
-    "footer"
+    "footer",
+    "popup"
   ]
 }

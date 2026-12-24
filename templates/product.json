@@ -36,9 +36,9 @@
         "workshop": {
           "type": "collapsible_tab",
           "settings": {
-            "heading": "Questions about size or leather?",
+            "heading": "Ερωτήσεις για το μέγεθος ή το δέρμα;",
             "icon": "none",
-            "content": "<p>Call the workshop on <a href=\"tel:2314310810\">2314 310 810</a>, or visit us at Markou Botsari 56, Thessaloniki.</p>",
+            "content": "<p>Καλέστε το εργαστήριο στο <a href=\"tel:2314310810\">2314 310 810</a> ή επισκεφθείτε μας στη Μάρκου Μπότσαρη 56, Θεσσαλονίκη.</p>",
             "page": ""
           }
         }
@@ -79,7 +79,7 @@
     "related-products": {
       "type": "related-products",
       "settings": {
-        "heading": "You may also like",
+        "heading": "Μπορεί επίσης να σας αρέσουν",
         "heading_size": "h2",
         "products_to_show": 4,
         "columns_desktop": 4,

@@ -5,6 +5,7 @@
       <div class="dm-model__copy rte">{{ section.settings.text }}</div>
     {%- endif -%}
   </div>
+  <dm-scroller>
   <ul class="dm-model__row" role="list" style="--count: {{ section.settings.products.count | default: 5 }};">
     {%- for product in section.settings.products -%}
       <li class="dm-model__item">
@@ -31,6 +32,20 @@
       {%- endfor -%}
     {%- endfor -%}
   </ul>
+  {%- assign model_count = section.settings.products.count | default: 5 -%}
+  <div class="page-width dm-scroller__controls">
+    <div class="dm-scroller__track" aria-hidden="true"><span data-thumb></span></div>
+    <p class="dm-scroller__count" aria-live="polite">
+      <span data-current>1</span><span aria-hidden="true"> / </span><span class="visually-hidden">{{ 'general.slider.of' | t }}</span>{{ model_count }}
+    </p>
+    <button type="button" class="dm-scroller__button" data-prev aria-label="{{ 'general.slider.previous_slide' | t }}" disabled>
+      {{ 'icon-caret.svg' | inline_asset_content }}
+    </button>
+    <button type="button" class="dm-scroller__button" data-next aria-label="{{ 'general.slider.next_slide' | t }}">
+      {{ 'icon-caret.svg' | inline_asset_content }}
+    </button>
+  </div>
+  </dm-scroller>
 </div>
 
 {% schema %}

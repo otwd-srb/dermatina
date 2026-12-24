@@ -1,6 +1,6 @@
 {
   "current": {
-    "logo_width": 90,
+    "logo_width": 80,
     "customer_account_menu": "customer-account-main-menu",
     "color_schemes": {
       "scheme-1": {
@@ -190,7 +190,9 @@
       }
     },
     "dm_wordmark": "Dermatina M&J",
-    "dm_brand_font": true
+    "dm_brand_font": true,
+    "logo": "shopify://shop_images/dermatina-logo.png",
+    "favicon": "shopify://shop_images/dermatina-favicon.png"
   },
   "presets": {
     "Dawn": {

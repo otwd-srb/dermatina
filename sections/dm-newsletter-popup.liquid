@@ -1,0 +1,134 @@
+{%- comment -%}
+  Newsletter pop-up with a first-order discount. Opens after a set number of seconds on the site.
+  The discount code must exist in Shopify admin under Discounts.
+{%- endcomment -%}
+{%- if section.settings.enable -%}
+  <dm-popup
+    data-delay="{{ section.settings.delay }}"
+    data-days="{{ section.settings.days }}"
+    data-skip="{% if template.name == 'cart' or template.directory == 'customers' or request.page_type == 'policy' %}true{% endif %}"
+  >
+    <dialog
+      class="dm-popup color-{{ section.settings.color_scheme }} gradient"
+      aria-labelledby="DmPopupHeading-{{ section.id }}"
+    >
+      <button type="button" class="dm-popup__close" data-close aria-label="{{ 'accessibility.close' | t }}">
+        {{ 'icon-close.svg' | inline_asset_content }}
+      </button>
+      {%- if section.settings.image != blank -%}
+        <div class="dm-popup__media">
+          {{
+            section.settings.image
+            | image_url: width: 900
+            | image_tag: widths: '360, 540, 720, 900', sizes: '360px', loading: 'lazy', alt: ''
+          }}
+        </div>
+      {%- endif -%}
+      <div class="dm-popup__body">
+        {%- form 'customer', id: 'DmPopupForm', class: 'dm-popup__form' -%}
+          {%- if form.posted_successfully? -%}
+            <div data-state="success">
+              <h2 class="dm-popup__heading" id="DmPopupHeading-{{ section.id }}" tabindex="-1" autofocus>
+                {{- section.settings.success_heading | escape -}}
+              </h2>
+              {%- if section.settings.discount_code != blank -%}
+                <div class="dm-popup__code">
+                  <strong data-code>{{ section.settings.discount_code | escape }}</strong>
+                  <button type="button" class="dm-link" data-copy data-copied="{{ 'dermatina.popup.copied' | t }}">
+                    {{- 'dermatina.popup.copy' | t -}}
+                  </button>
+                </div>
+              {%- endif -%}
+              <div class="dm-popup__text rte">{{ section.settings.success_text }}</div>
+              {%- if section.settings.success_button != blank -%}
+                {%- assign popup_target = section.settings.success_link | default: routes.all_products_collection_url -%}
+                {%- if section.settings.discount_code != blank -%}
+                  {%- capture popup_target -%}/discount/{{ section.settings.discount_code | url_encode }}?redirect={{ popup_target | url_encode }}{%- endcapture -%}
+                {%- endif -%}
+                <a class="button button--primary button--full-width" href="{{ popup_target }}">
+                  {{- section.settings.success_button | escape -}}
+                </a>
+              {%- endif -%}
+            </div>
+          {%- else -%}
+            <div data-state="{% if form.errors %}error{% else %}offer{% endif %}">
+              <h2
+                class="dm-popup__heading"
+                id="DmPopupHeading-{{ section.id }}"
+                tabindex="-1"
+                {% unless form.errors %}
+                  autofocus
+                {% endunless %}
+              >
+                {{- section.settings.heading | escape -}}
+              </h2>
+              <div class="dm-popup__text rte">{{ section.settings.text }}</div>
+              <input type="hidden" name="contact[tags]" value="newsletter,popup">
+              <div class="field">
+                <input
+                  id="DmPopupEmail-{{ section.id }}"
+                  type="email"
+                  name="contact[email]"
+                  class="field__input"
+                  value="{{ form.email }}"
+                  autocorrect="off"
+                  autocapitalize="off"
+                  autocomplete="email"
+                  placeholder="{{ 'newsletter.label' | t }}"
+                  required
+                  {% if form.errors %}
+                    autofocus aria-invalid="true" aria-describedby="DmPopupError-{{ section.id }}"
+                  {% endif %}
+                >
+                <label class="field__label" for="DmPopupEmail-{{ section.id }}">{{ 'newsletter.label' | t }}</label>
+              </div>
+              {%- if form.errors -%}
+                <p class="dm-popup__error" id="DmPopupError-{{ section.id }}" role="alert">
+                  {{- form.errors.translated_fields.email | capitalize }}
+                  {{ form.errors.messages.email -}}
+                </p>
+              {%- endif -%}
+              <button type="submit" class="button button--primary button--full-width">
+                {{- section.settings.button_label | escape -}}
+              </button>
+              <div class="dm-popup__consent rte">
+                {{ section.settings.consent }}
+                {% if shop.privacy_policy.url != blank -%}
+                  <a href="{{ shop.privacy_policy.url }}">{{ 'dermatina.popup.privacy' | t }}</a>
+                {%- endif -%}
+              </div>
+            </div>
+          {%- endif -%}
+        {%- endform -%}
+      </div>
+    </dialog>
+  </dm-popup>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Newsletter pop-up",
+  "tag": "section",
+  "limit": 1,
+  "enabled_on": { "groups": ["footer"] },
+  "settings": [
+    { "type": "checkbox", "id": "enable", "label": "Show pop-up", "default": true },
+    { "type": "range", "id": "delay", "min": 0, "max": 60, "step": 1, "unit": "s", "default": 10, "label": "Open after", "info": "Counted from the visitor's first page, not from each page." },
+    { "type": "range", "id": "days", "min": 1, "max": 90, "step": 1, "default": 14, "label": "Days before showing again after closing" },
+    { "type": "image_picker", "id": "image", "label": "Image", "info": "Shown on larger screens only." },
+    { "type": "header", "content": "Offer" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "10% off your first order" },
+    { "type": "richtext", "id": "text", "label": "Text" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Get my 10% off" },
+    { "type": "richtext", "id": "consent", "label": "Consent text", "info": "A link to the privacy policy is added when the policy exists." },
+    { "type": "header", "content": "After sign-up" },
+    { "type": "text", "id": "discount_code", "label": "Discount code", "info": "Create the same code in Shopify admin under Discounts." },
+    { "type": "text", "id": "success_heading", "label": "Heading", "default": "Here is your code" },
+    { "type": "richtext", "id": "success_text", "label": "Text" },
+    { "type": "text", "id": "success_button", "label": "Button label", "info": "Adds the discount to the cart automatically." },
+    { "type": "url", "id": "success_link", "label": "Button link" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" }
+  ],
+  "presets": [{ "name": "Newsletter pop-up" }]
+}
+{% endschema %}

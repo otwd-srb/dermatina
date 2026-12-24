@@ -542,6 +542,11 @@
     "products_count": {
       "one": "{{ count }} product",
       "other": "{{ count }} products"
+    },
+    "popup": {
+      "copy": "Copy code",
+      "copied": "Copied",
+      "privacy": "Privacy policy"
     }
   }
 }

@@ -87,11 +87,11 @@
         "monroe"
       ],
       "settings": {
-        "heading": "Leather and fur from Thessaloniki, since 1984",
-        "text": "<p>Jackets, bags and fur coats in genuine leather, fox and mink.</p>",
-        "button_label_1": "Shop jackets",
+        "heading": "Δέρμα και γούνα από τη Θεσσαλονίκη, από το 1984",
+        "text": "<p>Μπουφάν, τσάντες και γούνες από γνήσιο δέρμα, αλεπού και βιζόν.</p>",
+        "button_label_1": "Δείτε τα μπουφάν",
         "button_link_1": "shopify://collections/leather-jackets",
-        "button_label_2": "Shop bags",
+        "button_label_2": "Δείτε τις τσάντες",
         "button_link_2": "shopify://collections/leather-bags",
         "open_strip": 5,
         "color_scheme": "scheme-1"
@@ -139,8 +139,8 @@
     "monroe": {
       "type": "dm-one-model",
       "settings": {
-        "heading": "The Monroe saddle bag, in five colours",
-        "text": "<p>Curved flap, gold-tone hardware, genuine leather.</p>",
+        "heading": "Η τσάντα Monroe σε πέντε χρώματα",
+        "text": "<p>Καμπύλο καπάκι, χρυσαφί μεταλλικά στοιχεία, γνήσιο δέρμα.</p>",
         "products": [
           "the-monroe-bag-red",
           "the-monroe-bag-orange",
@@ -155,9 +155,9 @@
       "type": "dm-editorial-split",
       "settings": {
         "lead_product": "alessia-one-piece-mink-fur-coat-with-hood-belt",
-        "heading": "Fox and mink",
-        "text": "<p>Hooded mink coats and fox fur jackets for the cold months.</p>",
-        "button_label": "Shop fur",
+        "heading": "Αλεπού και βιζόν",
+        "text": "<p>Παλτά βιζόν με κουκούλα και μπουφάν από γούνα αλεπούς για τους κρύους μήνες.</p>",
+        "button_label": "Δείτε τις γούνες",
         "button_link": "shopify://collections/fur-jackets-coats",
         "products": [
           "isabella-golden-fox-fur-jacket",
@@ -169,7 +169,7 @@
     "jackets": {
       "type": "featured-collection",
       "settings": {
-        "title": "Leather jackets",
+        "title": "Δερμάτινα μπουφάν",
         "heading_size": "h1",
         "description": "",
         "show_description": false,
@@ -197,11 +197,11 @@
     "workshop": {
       "type": "dm-workshop",
       "settings": {
-        "heading": "We repair leather and fur too",
-        "text": "<p>Bring your jacket, bag or coat to our workshop in Thessaloniki.</p>",
+        "heading": "Επιδιορθώνουμε δερμάτινα και γούνες",
+        "text": "<p>Φέρτε το μπουφάν, την τσάντα ή το παλτό σας στο εργαστήριό μας στη Θεσσαλονίκη.</p>",
         "phone": "2314 310 810",
-        "address": "Markou Botsari 56, 546 44 Thessaloniki, Greece",
-        "map_label": "Open in Google Maps",
+        "address": "Μάρκου Μπότσαρη 56, 546 44 Θεσσαλονίκη",
+        "map_label": "Άνοιγμα στους Χάρτες Google",
         "map_link": "https://www.google.com/maps/search/?api=1&query=Markou+Botsari+56+Thessaloniki+54644",
         "color_scheme": "scheme-4"
       }
