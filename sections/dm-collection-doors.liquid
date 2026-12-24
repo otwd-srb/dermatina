@@ -1,0 +1,70 @@
+<div class="color-{{ section.settings.color_scheme }} gradient dm-block">
+  <div class="page-width">
+    {%- if section.settings.heading != blank -%}
+      <h2 class="dm-heading">{{ section.settings.heading | escape }}</h2>
+    {%- endif -%}
+    <ul class="dm-doors" role="list">
+      {%- for block in section.blocks -%}
+        {%- assign door = block.settings.collection -%}
+        {%- assign door_image = block.settings.image | default: door.featured_image -%}
+        <li class="dm-door" style="--focus: {{ block.settings.focus_x }}% {{ block.settings.focus_y }}%;" {{ block.shopify_attributes }}>
+          <a class="dm-door__media" href="{{ door.url | default: '#' }}" tabindex="-1" aria-hidden="true">
+            {%- if door_image != blank -%}
+              {{
+                door_image
+                | image_url: width: 1600
+                | image_tag: widths: '400, 700, 1000, 1300, 1600', sizes: '(min-width: 990px) 58vw, 100vw', loading: 'lazy', alt: ''
+              }}
+            {%- else -%}
+              {{ 'collection-apparel-1' | placeholder_svg_tag: 'placeholder-svg' }}
+            {%- endif -%}
+          </a>
+          <div class="dm-door__text">
+            <h3 class="dm-door__title">
+              <a href="{{ door.url | default: '#' }}">{{ door.title | default: 'Collection' | escape }}</a>
+            </h3>
+            {%- for link in section.settings.menu.links -%}
+              {%- if link.url == door.url and link.links.size > 0 -%}
+                <ul class="dm-door__links" role="list">
+                  {%- for child in link.links -%}
+                    <li><a href="{{ child.url }}">{{ child.title | escape }}</a></li>
+                  {%- endfor -%}
+                </ul>
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Collection doors",
+  "tag": "section",
+  "class": "section",
+  "max_blocks": 3,
+  "disabled_on": { "groups": ["header", "footer"] },
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading" },
+    { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu", "info": "Sub-items of a collection in this menu are listed under its name." },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" }
+  ],
+  "blocks": [
+    {
+      "type": "collection",
+      "name": "Collection",
+      "settings": [
+        { "type": "collection", "id": "collection", "label": "Collection" },
+        { "type": "image_picker", "id": "image", "label": "Image", "info": "Optional. The collection image is used when empty." },
+        { "type": "range", "id": "focus_x", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 50, "label": "Horizontal focus" },
+        { "type": "range", "id": "focus_y", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 50, "label": "Vertical focus" }
+      ]
+    }
+  ],
+  "presets": [
+    { "name": "Collection doors", "blocks": [{ "type": "collection" }, { "type": "collection" }, { "type": "collection" }] }
+  ]
+}
+{% endschema %}

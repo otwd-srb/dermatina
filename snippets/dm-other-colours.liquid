@@ -1,0 +1,50 @@
+{% doc %}
+  Links the same model in other colours. Products are matched by the "Model" product metafield (custom.model).
+
+  @param {product} product - The current product.
+
+  @example
+  {% render 'dm-other-colours', product: product %}
+{% enddoc %}
+{%- liquid
+  assign model = product.metafields.custom.model.value
+  assign seen = ''
+  assign sibling_count = 0
+-%}
+{%- if model != blank -%}
+  {%- capture siblings -%}
+    {%- for product_collection in product.collections -%}
+      {%- for sibling in product_collection.products limit: 50 -%}
+        {%- assign sibling_token = sibling.id | prepend: '|' | append: '|' -%}
+        {%- if sibling.metafields.custom.model.value == model -%}
+          {%- unless seen contains sibling_token -%}
+            {%- assign seen = seen | append: sibling_token -%}
+            {%- assign sibling_count = sibling_count | plus: 1 -%}
+            <li>
+              <a
+                href="{{ sibling.url }}"
+                class="dm-colours__link{% if sibling.available == false %} dm-colours__link--sold-out{% endif %}"
+                {% if sibling.id == product.id %}aria-current="page"{% endif %}
+                title="{{ sibling.title | escape }}"
+              >
+                {{
+                  sibling.featured_image
+                  | image_url: width: 240
+                  | image_tag: widths: '120, 240', sizes: '76px', loading: 'lazy', alt: sibling.title
+                }}
+              </a>
+            </li>
+          {%- endunless -%}
+        {%- endif -%}
+      {%- endfor -%}
+    {%- endfor -%}
+  {%- endcapture -%}
+  {%- if sibling_count > 1 -%}
+    <div class="dm-colours">
+      <p class="dm-colours__label" id="OtherColours-{{ product.id }}">{{ 'dermatina.other_colours' | t }}</p>
+      <ul class="dm-colours__list" role="list" aria-labelledby="OtherColours-{{ product.id }}">
+        {{ siblings }}
+      </ul>
+    </div>
+  {%- endif -%}
+{%- endif -%}

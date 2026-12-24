@@ -11,6 +11,12 @@
     "name": "t:settings_schema.logo.name",
     "settings": [
       {
+        "type": "text",
+        "id": "dm_wordmark",
+        "label": "Text logo",
+        "info": "Shown in the header when no logo image is set."
+      },
+      {
         "type": "image_picker",
         "id": "logo",
         "label": "t:settings_schema.logo.settings.logo_image.label"
@@ -104,6 +110,13 @@
   {
     "name": "t:settings_schema.typography.name",
     "settings": [
+      {
+        "type": "checkbox",
+        "id": "dm_brand_font",
+        "label": "Use Commissioner brand font",
+        "info": "Covers Latin and Greek. Turn off to use the fonts selected below.",
+        "default": true
+      },
       {
         "type": "header",
         "content": "t:settings_schema.typography.settings.header__1.content"

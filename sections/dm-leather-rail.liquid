@@ -1,0 +1,110 @@
+{%- comment -%}
+  Home page opening: a row of close-up slices of real products. The slice a visitor points at opens to show the whole piece.
+{%- endcomment -%}
+<div class="dm-hero color-{{ section.settings.color_scheme }} gradient">
+  {%- if section.blocks.size > 0 -%}
+    <div class="dm-rail" data-dm-rail>
+      {%- for block in section.blocks -%}
+        {%- assign rail_product = block.settings.product -%}
+        {%- assign rail_image = block.settings.image | default: rail_product.featured_image -%}
+        <a
+          class="dm-rail__strip{% if forloop.index == section.settings.open_strip %} dm-rail__strip--open{% endif %}"
+          {% if rail_product != blank %}
+            href="{{ rail_product.url }}"
+          {% endif %}
+          style="--fx: {{ block.settings.focus_x }}%; --fy: {{ block.settings.focus_y }}%; --z: {{ block.settings.zoom | divided_by: 100.0 }};"
+          {{ block.shopify_attributes }}
+        >
+          {%- if rail_image != blank -%}
+            {%- liquid
+              assign rail_loading = 'eager'
+              assign rail_priority = 'auto'
+              if forloop.index == section.settings.open_strip
+                assign rail_priority = 'high'
+              endif
+            -%}
+            {{
+              rail_image
+              | image_url: width: 1400
+              | image_tag:
+                widths: '500, 800, 1100, 1400',
+                sizes: '(min-width: 750px) 62vw, 160vw',
+                loading: rail_loading,
+                fetchpriority: rail_priority,
+                alt: rail_image.alt,
+                class: 'dm-rail__image'
+            }}
+          {%- else -%}
+            {{ 'product-apparel-1' | placeholder_svg_tag: 'dm-rail__image placeholder-svg' }}
+          {%- endif -%}
+          {%- if rail_product != blank -%}
+            <span class="dm-tag dm-rail__tag">
+              <span class="dm-tag__title">{{ rail_product.title | escape }}</span>
+              <span class="dm-tag__meta">{{ rail_product.price | money }}</span>
+            </span>
+          {%- endif -%}
+        </a>
+      {%- endfor -%}
+    </div>
+  {%- endif -%}
+
+  <div class="page-width dm-hero__text">
+    {%- if section.settings.heading != blank -%}
+      <h1 class="dm-hero__heading">{{ section.settings.heading | escape }}</h1>
+    {%- endif -%}
+    <div class="dm-hero__side">
+      {%- if section.settings.text != blank -%}
+        <div class="dm-hero__copy rte">{{ section.settings.text }}</div>
+      {%- endif -%}
+      <div class="dm-hero__buttons">
+        {%- if section.settings.button_label_1 != blank -%}
+          <a class="button button--primary" href="{{ section.settings.button_link_1 | default: routes.all_products_collection_url }}">
+            {{- section.settings.button_label_1 | escape -}}
+          </a>
+        {%- endif -%}
+        {%- if section.settings.button_label_2 != blank -%}
+          <a class="button button--secondary" href="{{ section.settings.button_link_2 | default: routes.all_products_collection_url }}">
+            {{- section.settings.button_label_2 | escape -}}
+          </a>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Leather rail",
+  "tag": "section",
+  "class": "section",
+  "max_blocks": 9,
+  "disabled_on": { "groups": ["header", "footer"] },
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Leather and fur" },
+    { "type": "richtext", "id": "text", "label": "Text" },
+    { "type": "text", "id": "button_label_1", "label": "First button label" },
+    { "type": "url", "id": "button_link_1", "label": "First button link" },
+    { "type": "text", "id": "button_label_2", "label": "Second button label" },
+    { "type": "url", "id": "button_link_2", "label": "Second button link" },
+    { "type": "range", "id": "open_strip", "min": 1, "max": 9, "step": 1, "default": 1, "label": "Strip open on load" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" }
+  ],
+  "blocks": [
+    {
+      "type": "strip",
+      "name": "Strip",
+      "settings": [
+        { "type": "product", "id": "product", "label": "Product" },
+        { "type": "image_picker", "id": "image", "label": "Image", "info": "Optional. The product image is used when empty." },
+        { "type": "header", "content": "Close-up" },
+        { "type": "range", "id": "focus_x", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 50, "label": "Horizontal focus" },
+        { "type": "range", "id": "focus_y", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 50, "label": "Vertical focus" },
+        { "type": "range", "id": "zoom", "min": 100, "max": 300, "step": 5, "unit": "%", "default": 200, "label": "Zoom" }
+      ]
+    }
+  ],
+  "presets": [
+    { "name": "Leather rail", "blocks": [{ "type": "strip" }, { "type": "strip" }, { "type": "strip" }, { "type": "strip" }, { "type": "strip" }] }
+  ]
+}
+{% endschema %}

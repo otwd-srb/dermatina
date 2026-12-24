@@ -1,65 +1,127 @@
 {
   "sections": {
-    "image_banner": {
-      "type": "image-banner",
+    "rail": {
+      "type": "dm-leather-rail",
       "blocks": {
-        "heading": {
-          "type": "heading",
+        "biker": {
+          "type": "strip",
           "settings": {
-            "heading": "Leather jackets, bags & fur",
-            "heading_size": "h0"
+            "product": "classic-biker-jacket-black",
+            "focus_x": 52,
+            "focus_y": 42,
+            "zoom": 190
           }
         },
-        "button": {
-          "type": "buttons",
+        "florence": {
+          "type": "strip",
           "settings": {
-            "button_label_1": "Shop jackets",
-            "button_link_1": "shopify://collections/leather-jackets",
-            "button_style_secondary_1": false,
-            "button_label_2": "Shop bags",
-            "button_link_2": "shopify://collections/leather-bags",
-            "button_style_secondary_2": true
+            "product": "the-florence-bag-espresso",
+            "focus_x": 73,
+            "focus_y": 58,
+            "zoom": 200
+          }
+        },
+        "mink": {
+          "type": "strip",
+          "settings": {
+            "product": "alessia-one-piece-mink-fur-coat-with-hood-belt",
+            "focus_x": 52,
+            "focus_y": 62,
+            "zoom": 210
+          }
+        },
+        "siena": {
+          "type": "strip",
+          "settings": {
+            "product": "the-siena-bag-caramel",
+            "focus_x": 50,
+            "focus_y": 58,
+            "zoom": 230
+          }
+        },
+        "fox": {
+          "type": "strip",
+          "settings": {
+            "product": "isabella-golden-fox-fur-jacket",
+            "focus_x": 50,
+            "focus_y": 56,
+            "zoom": 210
+          }
+        },
+        "racer_red": {
+          "type": "strip",
+          "settings": {
+            "product": "racer-jacket-black-red",
+            "focus_x": 50,
+            "focus_y": 45,
+            "zoom": 190
+          }
+        },
+        "racer": {
+          "type": "strip",
+          "settings": {
+            "product": "classic-racer-jacket-burgundy",
+            "focus_x": 50,
+            "focus_y": 45,
+            "zoom": 190
+          }
+        },
+        "monroe": {
+          "type": "strip",
+          "settings": {
+            "product": "the-monroe-green",
+            "focus_x": 50,
+            "focus_y": 60,
+            "zoom": 220
           }
         }
       },
       "block_order": [
-        "heading",
-        "button"
+        "biker",
+        "florence",
+        "mink",
+        "siena",
+        "fox",
+        "racer_red",
+        "racer",
+        "monroe"
       ],
       "settings": {
-        "image": "shopify://shop_images/517d75016e24fedf220070e6.png",
-        "image_2": "shopify://shop_images/f75b1aec665b20e35a5adaa7.png",
-        "image_overlay_opacity": 30,
-        "image_height": "large",
-        "image_behavior": "none",
-        "desktop_content_position": "bottom-center",
-        "desktop_content_alignment": "center",
-        "show_text_box": false,
-        "color_scheme": "scheme-3",
-        "stack_images_on_mobile": false,
-        "mobile_content_alignment": "center",
-        "show_text_below": false
+        "heading": "Leather and fur from Thessaloniki, since 1984",
+        "text": "<p>Jackets, bags and fur coats in genuine leather, fox and mink.</p>",
+        "button_label_1": "Shop jackets",
+        "button_link_1": "shopify://collections/leather-jackets",
+        "button_label_2": "Shop bags",
+        "button_link_2": "shopify://collections/leather-bags",
+        "open_strip": 7,
+        "color_scheme": "scheme-1"
       }
     },
-    "collection_list": {
-      "type": "collection-list",
+    "doors": {
+      "type": "dm-collection-doors",
       "blocks": {
         "jackets": {
-          "type": "featured_collection",
+          "type": "collection",
           "settings": {
-            "collection": "leather-jackets"
+            "collection": "leather-jackets",
+            "focus_x": 50,
+            "focus_y": 40
           }
         },
         "bags": {
-          "type": "featured_collection",
+          "type": "collection",
           "settings": {
-            "collection": "leather-bags"
+            "collection": "leather-bags",
+            "focus_x": 50,
+            "focus_y": 48
           }
         },
         "fur": {
-          "type": "featured_collection",
+          "type": "collection",
           "settings": {
-            "collection": "fur-jackets-coats"
+            "collection": "fur-jackets-coats",
+            "focus_x": 50,
+            "focus_y": 18
           }
         }
       },
@@ -69,23 +131,46 @@
         "fur"
       ],
       "settings": {
-        "title": "Shop by category",
-        "heading_size": "h2",
-        "image_ratio": "portrait",
-        "columns_desktop": 3,
-        "color_scheme": "scheme-1",
-        "show_view_all": false,
-        "columns_mobile": "1",
-        "swipe_on_mobile": false,
-        "padding_top": 44,
-        "padding_bottom": 36
+        "heading": "",
+        "menu": "main-menu",
+        "color_scheme": "scheme-1"
       }
     },
-    "featured_jackets": {
+    "monroe": {
+      "type": "dm-one-model",
+      "settings": {
+        "heading": "The Monroe saddle bag, in five colours",
+        "text": "<p>Curved flap, gold-tone hardware, genuine leather.</p>",
+        "products": [
+          "the-monroe-bag-red",
+          "the-monroe-bag-orange",
+          "the-monroe-brown",
+          "the-monroe-green",
+          "the-monroe-bag-black"
+        ],
+        "color_scheme": "scheme-1"
+      }
+    },
+    "fur": {
+      "type": "dm-editorial-split",
+      "settings": {
+        "lead_product": "alessia-one-piece-mink-fur-coat-with-hood-belt",
+        "heading": "Fox and mink",
+        "text": "<p>Hooded mink coats and fox fur jackets for the cold months.</p>",
+        "button_label": "Shop fur",
+        "button_link": "shopify://collections/fur-jackets-coats",
+        "products": [
+          "isabella-golden-fox-fur-jacket",
+          "isabella-silver-fox-fur-jacket"
+        ],
+        "color_scheme": "scheme-3"
+      }
+    },
+    "jackets": {
       "type": "featured-collection",
       "settings": {
         "title": "Leather jackets",
-        "heading_size": "h2",
+        "heading_size": "h1",
         "description": "",
         "show_description": false,
         "description_style": "body",
@@ -94,7 +179,7 @@
         "columns_desktop": 4,
         "color_scheme": "scheme-1",
         "full_width": false,
-        "show_view_all": true,
+        "show_view_all": false,
         "view_all_style": "outline",
         "enable_desktop_slider": false,
         "swipe_on_mobile": false,
@@ -105,72 +190,29 @@
         "show_rating": false,
         "quick_add": "none",
         "columns_mobile": "2",
-        "padding_top": 36,
-        "padding_bottom": 36
+        "padding_top": 100,
+        "padding_bottom": 100
       }
     },
-    "featured_bags": {
-      "type": "featured-collection",
+    "workshop": {
+      "type": "dm-workshop",
       "settings": {
-        "title": "Leather bags",
-        "heading_size": "h2",
-        "description": "",
-        "show_description": false,
-        "description_style": "body",
-        "collection": "leather-bags",
-        "products_to_show": 8,
-        "columns_desktop": 4,
-        "color_scheme": "scheme-1",
-        "full_width": false,
-        "show_view_all": true,
-        "view_all_style": "outline",
-        "enable_desktop_slider": false,
-        "swipe_on_mobile": false,
-        "image_ratio": "portrait",
-        "image_shape": "default",
-        "show_secondary_image": true,
-        "show_vendor": false,
-        "show_rating": false,
-        "quick_add": "none",
-        "columns_mobile": "2",
-        "padding_top": 36,
-        "padding_bottom": 36
-      }
-    },
-    "featured_fur": {
-      "type": "featured-collection",
-      "settings": {
-        "title": "Fur jackets & coats",
-        "heading_size": "h2",
-        "description": "",
-        "show_description": false,
-        "description_style": "body",
-        "collection": "fur-jackets-coats",
-        "products_to_show": 4,
-        "columns_desktop": 4,
-        "color_scheme": "scheme-1",
-        "full_width": false,
-        "show_view_all": true,
-        "view_all_style": "outline",
-        "enable_desktop_slider": false,
-        "swipe_on_mobile": false,
-        "image_ratio": "portrait",
-        "image_shape": "default",
-        "show_secondary_image": true,
-        "show_vendor": false,
-        "show_rating": false,
-        "quick_add": "none",
-        "columns_mobile": "2",
-        "padding_top": 36,
-        "padding_bottom": 36
+        "heading": "We repair leather and fur too",
+        "text": "<p>Bring your jacket, bag or coat to our workshop in Thessaloniki.</p>",
+        "phone": "2314 310 810",
+        "address": "Markou Botsari 56, 546 44 Thessaloniki, Greece",
+        "map_label": "Open in Google Maps",
+        "map_link": "https://www.google.com/maps/search/?api=1&query=Markou+Botsari+56+Thessaloniki+54644",
+        "color_scheme": "scheme-4"
       }
     }
   },
   "order": [
-    "image_banner",
-    "collection_list",
-    "featured_jackets",
-    "featured_bags",
-    "featured_fur"
+    "rail",
+    "doors",
+    "monroe",
+    "fur",
+    "jackets",
+    "workshop"
   ]
 }

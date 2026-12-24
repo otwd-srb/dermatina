@@ -1,0 +1,74 @@
+{% doc %}
+  Breadcrumbs for collection and product pages, with BreadcrumbList structured data.
+  The trail follows the main menu, so it changes when the menu does.
+
+  @param {collection} [collection] - The current collection, on collection pages.
+  @param {product} [product] - The current product, on product pages.
+
+  @example
+  {% render 'dm-breadcrumbs', product: product %}
+{% enddoc %}
+{%- liquid
+  assign crumb_parent = null
+  assign crumb_child = null
+
+  if product
+    assign product_collection_ids = product.collections | map: 'id'
+    for link in linklists['main-menu'].links
+      if link.type == 'collection_link' and product_collection_ids contains link.object.id
+        assign crumb_parent = link
+        for child in link.links
+          if child.type == 'collection_link' and product_collection_ids contains child.object.id
+            assign crumb_child = child
+            break
+          endif
+        endfor
+        break
+      endif
+    endfor
+    assign crumb_current = product.title
+    assign crumb_current_url = product.url
+  else
+    for link in linklists['main-menu'].links
+      for child in link.links
+        if child.url == collection.url
+          assign crumb_parent = link
+        endif
+      endfor
+    endfor
+    assign crumb_current = collection.title
+    assign crumb_current_url = collection.url
+  endif
+-%}
+<nav class="dm-breadcrumbs" aria-label="{{ 'dermatina.breadcrumbs' | t }}">
+  <ol role="list">
+    <li><a href="{{ routes.root_url }}">{{ 'dermatina.home' | t }}</a></li>
+    {%- if crumb_parent -%}
+      <li><a href="{{ crumb_parent.url }}">{{ crumb_parent.title | escape }}</a></li>
+    {%- endif -%}
+    {%- if crumb_child -%}
+      <li><a href="{{ crumb_child.url }}">{{ crumb_child.title | escape }}</a></li>
+    {%- endif -%}
+    <li><span aria-current="page">{{ crumb_current | escape }}</span></li>
+  </ol>
+</nav>
+{%- assign crumb_position = 1 -%}
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": {{ 'dermatina.home' | t | json }}, "item": {{ request.origin | append: routes.root_url | json }} }
+      {%- if crumb_parent -%}
+        {%- assign crumb_position = crumb_position | plus: 1 -%}
+        ,{ "@type": "ListItem", "position": {{ crumb_position }}, "name": {{ crumb_parent.title | json }}, "item": {{ request.origin | append: crumb_parent.url | json }} }
+      {%- endif -%}
+      {%- if crumb_child -%}
+        {%- assign crumb_position = crumb_position | plus: 1 -%}
+        ,{ "@type": "ListItem", "position": {{ crumb_position }}, "name": {{ crumb_child.title | json }}, "item": {{ request.origin | append: crumb_child.url | json }} }
+      {%- endif -%}
+      {%- assign crumb_position = crumb_position | plus: 1 -%}
+      ,{ "@type": "ListItem", "position": {{ crumb_position }}, "name": {{ crumb_current | json }}, "item": {{ request.origin | append: crumb_current_url | json }} }
+    ]
+  }
+</script>

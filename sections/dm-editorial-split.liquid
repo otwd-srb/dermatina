@@ -1,0 +1,71 @@
+{%- assign lead = section.settings.lead_product -%}
+{%- assign lead_image = section.settings.image | default: lead.featured_image -%}
+<div class="color-{{ section.settings.color_scheme }} gradient dm-split">
+  <a class="dm-split__lead" {% if lead != blank %}href="{{ lead.url }}"{% endif %}>
+    {%- if lead_image != blank -%}
+      {{
+        lead_image
+        | image_url: width: 1600
+        | image_tag: widths: '500, 800, 1100, 1600', sizes: '(min-width: 990px) 50vw, 100vw', loading: 'lazy', alt: lead_image.alt
+      }}
+    {%- else -%}
+      {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg' }}
+    {%- endif -%}
+    {%- if lead != blank -%}
+      <span class="dm-tag">
+        <span class="dm-tag__title">{{ lead.title | escape }}</span>
+        <span class="dm-tag__meta">{{ lead.price | money }}</span>
+      </span>
+    {%- endif -%}
+  </a>
+  <div class="dm-split__side">
+    <div class="dm-split__text">
+      <h2 class="dm-heading dm-heading--large">{{ section.settings.heading | escape }}</h2>
+      {%- if section.settings.text != blank -%}
+        <div class="rte">{{ section.settings.text }}</div>
+      {%- endif -%}
+      {%- if section.settings.button_label != blank -%}
+        <a class="button button--primary" href="{{ section.settings.button_link | default: routes.all_products_collection_url }}">
+          {{- section.settings.button_label | escape -}}
+        </a>
+      {%- endif -%}
+    </div>
+    {%- if section.settings.products.count > 0 -%}
+      <ul class="dm-split__products" role="list">
+        {%- for product in section.settings.products -%}
+          <li>
+            <a href="{{ product.url }}">
+              {{
+                product.featured_image
+                | image_url: width: 800
+                | image_tag: widths: '250, 400, 600, 800', sizes: '(min-width: 990px) 21vw, 44vw', loading: 'lazy', alt: product.featured_image.alt
+              }}
+              <span class="dm-split__name">{{ product.title | escape }}</span>
+              <span class="dm-split__price">{{ product.price | money }}</span>
+            </a>
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Editorial split",
+  "tag": "section",
+  "class": "section",
+  "disabled_on": { "groups": ["header", "footer"] },
+  "settings": [
+    { "type": "product", "id": "lead_product", "label": "Lead product" },
+    { "type": "image_picker", "id": "image", "label": "Lead image", "info": "Optional. The product image is used when empty." },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Fox and mink" },
+    { "type": "richtext", "id": "text", "label": "Text" },
+    { "type": "text", "id": "button_label", "label": "Button label" },
+    { "type": "url", "id": "button_link", "label": "Button link" },
+    { "type": "product_list", "id": "products", "label": "Supporting products", "limit": 2 },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-3" }
+  ],
+  "presets": [{ "name": "Editorial split" }]
+}
+{% endschema %}

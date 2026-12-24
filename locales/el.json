@@ -531,5 +531,17 @@
       "expanded": "Η φόρμα παραλήπτη δωροκάρτας αναπτύχθηκε",
       "collapsed": "Η φόρμα παραλήπτη δωροκάρτας συμπτύχθηκε"
     }
+  },
+  "dermatina": {
+    "home": "Αρχική",
+    "breadcrumbs": "Διαδρομή πλοήγησης",
+    "all": "Όλα",
+    "categories": "Κατηγορίες",
+    "other_colours": "Άλλα χρώματα",
+    "current_product": "επιλεγμένο",
+    "products_count": {
+      "one": "{{ count }} προϊόν",
+      "other": "{{ count }} προϊόντα"
+    }
   }
 }

@@ -1,0 +1,52 @@
+{%- liquid
+  assign group = null
+  for link in linklists['main-menu'].links
+    if link.url == collection.url
+      assign group = link
+    endif
+    for child in link.links
+      if child.url == collection.url
+        assign group = link
+      endif
+    endfor
+  endfor
+-%}
+<div class="color-{{ section.settings.color_scheme }} gradient dm-plp-head">
+  <div class="page-width">
+    {% render 'dm-breadcrumbs', collection: collection %}
+    <div class="dm-plp-head__row">
+      <h1 class="dm-plp-head__title">{{ collection.title | escape }}</h1>
+      {%- if section.settings.show_description and collection.description != blank -%}
+        <div class="dm-plp-head__copy rte">{{ collection.description }}</div>
+      {%- endif -%}
+    </div>
+    {%- if group and group.links.size > 0 -%}
+      <nav aria-label="{{ 'dermatina.categories' | t }}">
+        <ul class="dm-chips" role="list">
+          <li>
+            <a href="{{ group.url }}" {% if group.url == collection.url %}aria-current="page"{% endif %}>{{ 'dermatina.all' | t }}</a>
+          </li>
+          {%- for child in group.links -%}
+            <li>
+              <a href="{{ child.url }}" {% if child.url == collection.url %}aria-current="page"{% endif %}>{{ child.title | escape }}</a>
+            </li>
+          {%- endfor -%}
+        </ul>
+      </nav>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Collection header",
+  "tag": "section",
+  "class": "section",
+  "enabled_on": { "templates": ["collection"] },
+  "settings": [
+    { "type": "checkbox", "id": "show_description", "label": "Show description", "default": true },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" }
+  ],
+  "presets": [{ "name": "Collection header" }]
+}
+{% endschema %}
