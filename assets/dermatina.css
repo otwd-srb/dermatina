@@ -303,7 +303,8 @@ h1, h2, h3, h4, h5, .h0, .h1, .h2, .h3, .h4, .h5 {
 .product__info-container .product__description { font-size: 1.6rem; }
 .product-form__input .form__label,
 .product-form__input--quantity .form__label { font-size: 1.5rem; letter-spacing: 0; }
-.product__info-container .product-form { max-width: none; }
+.product__info-container .product-form,
+.product__info-container .product-form__buttons { max-width: none; }
 .product-form__submit { font-size: 1.7rem; min-height: 5.6rem; }
 .product__info-container .product__accordion.accordion { border-top: 1.5px dashed rgba(var(--color-foreground), 0.35); border-bottom: 1.5px dashed rgba(var(--color-foreground), 0.35); }
 
