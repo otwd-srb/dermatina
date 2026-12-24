@@ -38,3 +38,11 @@ Page width 1400px. Square corners. 12px horizontal grid gap. Section spacing `--
 
 ## Motion
 Only in answer to the visitor: rail strips open on hover, focus or tap. No scroll reveals. Respects reduced motion.
+
+## Logo, mobile header, pop-up
+
+- Logo: gold PNG on transparent, in Shopify Files (`dermatina-logo.png`). 80px wide on desktop, 64px on mobile, 150px in the footer. White, sand or oxblood behind it, never on gold.
+- Mobile header (up to 989px): cart and account left, logo centred, search and menu right. The menu slides in from the right.
+- Rows that scroll sideways on phones always show a progress bar, a counter and arrows (`<dm-scroller>`).
+- Newsletter pop-up: dialog on desktop, bottom sheet on phones so the page stays readable. Never on cart, account or policy pages.
+- Workshop photos come from the client's Facebook page, posted since 2024. No customers' faces.
